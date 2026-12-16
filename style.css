@@ -1,0 +1,82 @@
+/* DUALITY — Shared Animation & Visual Framework v1.0 Tokens */
+:root {
+  --du-ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
+  --du-ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --du-ease-exit: cubic-bezier(0.4, 0, 1, 1);
+
+  --du-press: 120ms;
+  --du-feedback: 160ms;
+  --du-state: 240ms;
+  --du-reveal: 480ms;
+  --du-artwork: 720ms;
+  --du-morph: 960ms;
+  --du-stagger: 80ms;
+
+  --du-bg: #080808;
+  --du-surface: #111111;
+  --du-art-dark: #202020;
+  --du-art-shade: #3a3a3a;
+  --du-art-mid: #707070;
+  --du-art-light: #b8b8b8;
+  --du-art-highlight: #d6d6d6;
+  --du-text: #e8e8e8;
+  --du-text-secondary: #aaaaaa;
+  --du-ui-boundary: #666666;
+
+  --du-stroke: 1px;
+  --du-focus-stroke: 2px;
+  --du-grain-opacity: 0.03;
+  --du-shadow: none;
+  --du-shadow-depth: 0 8px 24px 0 rgba(0, 0, 0, 0.24);
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--du-bg);
+  color: var(--du-text);
+}
+
+.du-scene {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  background: var(--du-bg);
+}
+
+.du-art-clip {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--du-bg);
+}
+
+/* Synchronized DUALITY Fine Velvet Stipple Noise Layer (matches Thumbnail & Ref Texture) */
+.du-grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.24;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+  background-repeat: repeat;
+  background-size: 200px 200px;
+  z-index: 2;
+}
+
+canvas {
+  display: block;
+  position: relative;
+  z-index: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .du-grain {
+    opacity: 0.24;
+  }
+}
